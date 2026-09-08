@@ -13,8 +13,16 @@ import asyncio
 import time
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 
-app = FastAPI(title="FastAPI パフォーマンス改善デモ")
+
+class UTF8JSONResponse(JSONResponse):
+    # ブラウザで直接開いたときに日本語が文字化けしないよう、
+    # Content-Typeにcharset=utf-8を明示するレスポンスクラス。
+    media_type = "application/json; charset=utf-8"
+
+
+app = FastAPI(title="FastAPI パフォーマンス改善デモ", default_response_class=UTF8JSONResponse)
 
 
 @app.get("/")
